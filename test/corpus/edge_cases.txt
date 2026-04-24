@@ -1,0 +1,156 @@
+================================================================================
+empty file
+================================================================================
+
+
+
+--------------------------------------------------------------------------------
+
+(config_file)
+
+================================================================================
+unicode identifier
+================================================================================
+
+locals {
+  café = "espresso"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template)))))))
+
+================================================================================
+nested dynamic blocks
+================================================================================
+
+resource "aws_lb_listener_rule" "example" {
+  dynamic "condition" {
+    for_each = var.conditions
+    content {
+      dynamic "query_string" {
+        for_each = condition.value.query_strings
+        content {
+          key   = query_string.value.key
+          value = query_string.value.value
+        }
+      }
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (block
+        (identifier)
+        (string_lit)
+        (block_body
+          (attribute
+            (identifier)
+            (expression
+              (expression
+                (variable_expr
+                  (identifier)))
+              (get_attr
+                (identifier))))
+          (block
+            (identifier)
+            (block_body
+              (block
+                (identifier)
+                (string_lit)
+                (block_body
+                  (attribute
+                    (identifier)
+                    (expression
+                      (expression
+                        (expression
+                          (variable_expr
+                            (identifier)))
+                        (get_attr
+                          (identifier)))
+                      (get_attr
+                        (identifier))))
+                  (block
+                    (identifier)
+                    (block_body
+                      (attribute
+                        (identifier)
+                        (expression
+                          (expression
+                            (expression
+                              (variable_expr
+                                (identifier)))
+                            (get_attr
+                              (identifier)))
+                          (get_attr
+                            (identifier))))
+                      (attribute
+                        (identifier)
+                        (expression
+                          (expression
+                            (expression
+                              (variable_expr
+                                (identifier)))
+                            (get_attr
+                              (identifier)))
+                          (get_attr
+                            (identifier)))))))))))))))
+
+================================================================================
+multi-line attribute value
+================================================================================
+
+locals {
+  long_value = (
+    var.a +
+    var.b +
+    var.c
+  )
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (paren_expr
+            (expression
+              (operation
+                (binary_operation
+                  (expression
+                    (operation
+                      (binary_operation
+                        (expression
+                          (expression
+                            (variable_expr
+                              (identifier)))
+                          (get_attr
+                            (identifier)))
+                        (expression
+                          (expression
+                            (variable_expr
+                              (identifier)))
+                          (get_attr
+                            (identifier))))))
+                  (expression
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (get_attr
+                      (identifier))))))))))))

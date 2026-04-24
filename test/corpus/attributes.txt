@@ -167,3 +167,48 @@ resource "aws_security_group" "sg" {
             value: (expression
               (literal_value
                 (numeric_lit)))))))))
+
+================================================================================
+attribute with heredoc value
+================================================================================
+
+resource "aws_instance" "web" {
+  user_data = <<EOF
+#!/bin/bash
+echo "hello"
+EOF
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (heredoc_template
+              (heredoc_identifier)
+              (heredoc_identifier))))))))
+
+================================================================================
+hyphenated identifier
+================================================================================
+
+locals {
+  my-value = "test"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template)))))))

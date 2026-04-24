@@ -239,3 +239,153 @@ ephemeral "aws_ssm_parameter" "db_password" {
               (identifier)))
           (get_attr
             name: (identifier)))))))
+
+================================================================================
+terraform block with required_providers and backend
+================================================================================
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+  backend "s3" {
+    bucket = "my-tfstate"
+    key    = "prod/terraform.tfstate"
+    region = "us-east-1"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (terraform_block
+    (block_body
+      (block
+        (identifier)
+        (block_body
+          (attribute
+            (identifier)
+            (expression
+              (collection_value
+                (object
+                  (object_elem
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (template_expr
+                        (quoted_template))))
+                  (object_elem
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (template_expr
+                        (quoted_template))))))))))
+      (block
+        (identifier)
+        (string_lit)
+        (block_body
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template))))
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template))))
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template)))))))))
+
+================================================================================
+moved block with body
+================================================================================
+
+moved {
+  from = aws_instance.old
+  to   = aws_instance.new
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (moved_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (variable_expr
+              (identifier)))
+          (get_attr
+            (identifier))))
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (variable_expr
+              (identifier)))
+          (get_attr
+            (identifier)))))))
+
+================================================================================
+import block with body
+================================================================================
+
+import {
+  to = aws_instance.example
+  id = "i-1234567890abcdef0"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (import_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (variable_expr
+              (identifier)))
+          (get_attr
+            (identifier))))
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template)))))))
+
+================================================================================
+provider block with alias and region
+================================================================================
+
+provider "aws" {
+  alias  = "us-west-2"
+  region = "us-west-2"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (provider_block
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template))))
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template)))))))

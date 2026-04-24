@@ -100,3 +100,120 @@ locals {
               (expression
                 (template_expr
                   (quoted_template))))))))))
+
+================================================================================
+function call trailing comma
+================================================================================
+
+locals {
+  x = max(1, 2,)
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier))
+            (function_arguments
+              (expression
+                (literal_value
+                  (numeric_lit)))
+              (expression
+                (literal_value
+                  (numeric_lit))))))))))
+
+================================================================================
+function call spread
+================================================================================
+
+locals {
+  x = concat(var.a, var.b...)
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier))
+            (function_arguments
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  (identifier)))
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  (identifier))))))))))
+
+================================================================================
+two-segment namespaced function
+================================================================================
+
+locals {
+  x = ns::func("arg")
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier)
+              (identifier))
+            (function_arguments
+              (expression
+                (template_expr
+                  (quoted_template))))))))))
+
+================================================================================
+function result traversal
+================================================================================
+
+locals {
+  x = tolist(var.set)[0]
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (function_call
+              (function_name
+                (identifier))
+              (function_arguments
+                (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    (identifier))))))
+          (index
+            (expression
+              (literal_value
+                (numeric_lit)))))))))

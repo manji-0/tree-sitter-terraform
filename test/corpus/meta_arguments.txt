@@ -125,3 +125,156 @@ resource "aws_instance" "web" {
                   (expression
                     (variable_expr
                       (identifier))))))))))))
+
+================================================================================
+lifecycle with precondition and postcondition
+================================================================================
+
+resource "aws_instance" "web" {
+  lifecycle {
+    precondition {
+      condition     = var.image_id != ""
+      error_message = "Image ID must not be empty."
+    }
+    postcondition {
+      condition     = self.public_dns != ""
+      error_message = "Instance must have a public DNS name."
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (block
+        (identifier)
+        (block_body
+          (block
+            (identifier)
+            (block_body
+              (attribute
+                (identifier)
+                (expression
+                  (operation
+                    (binary_operation
+                      (expression
+                        (expression
+                          (variable_expr
+                            (identifier)))
+                        (get_attr
+                          (identifier)))
+                      (expression
+                        (literal_value
+                          (string_lit)))))))
+              (attribute
+                (identifier)
+                (expression
+                  (template_expr
+                    (quoted_template))))))
+          (block
+            (identifier)
+            (block_body
+              (attribute
+                (identifier)
+                (expression
+                  (operation
+                    (binary_operation
+                      (expression
+                        (expression
+                          (variable_expr
+                            (identifier)))
+                        (get_attr
+                          (identifier)))
+                      (expression
+                        (literal_value
+                          (string_lit)))))))
+              (attribute
+                (identifier)
+                (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+provisioner block
+================================================================================
+
+resource "aws_instance" "web" {
+  provisioner "local-exec" {
+    command = "echo ${self.private_ip}"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (block
+        (identifier)
+        (string_lit)
+        (block_body
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template
+                  (template_interpolation
+                    (expression
+                      (expression
+                        (variable_expr
+                          (identifier)))
+                      (get_attr
+                        (identifier)))))))))))))
+
+================================================================================
+connection block
+================================================================================
+
+resource "aws_instance" "web" {
+  connection {
+    type     = "ssh"
+    host     = self.public_ip
+    user     = "ubuntu"
+    password = ""
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (block
+        (identifier)
+        (block_body
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template))))
+          (attribute
+            (identifier)
+            (expression
+              (expression
+                (variable_expr
+                  (identifier)))
+              (get_attr
+                (identifier))))
+          (attribute
+            (identifier)
+            (expression
+              (template_expr
+                (quoted_template))))
+          (attribute
+            (identifier)
+            (expression
+              (literal_value
+                (string_lit)))))))))

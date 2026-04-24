@@ -99,3 +99,100 @@ locals {
                 value: (expression
                   (template_expr
                     (quoted_template)))))))))))
+
+================================================================================
+object with colon separator
+================================================================================
+
+locals {
+  x = {
+    a: "one"
+    b: "two"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (collection_value
+            (object
+              (object_elem
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (template_expr
+                    (quoted_template))))
+              (object_elem
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+object with expression key
+================================================================================
+
+locals {
+  x = {
+    (var.key) = "value"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (collection_value
+            (object
+              (object_elem
+                (expression
+                  (paren_expr
+                    (expression
+                      (expression
+                        (variable_expr
+                          (identifier)))
+                      (get_attr
+                        (identifier)))))
+                (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+tuple with trailing comma
+================================================================================
+
+locals {
+  x = [1, 2, 3,]
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (collection_value
+            (tuple
+              (expression
+                (literal_value
+                  (numeric_lit)))
+              (expression
+                (literal_value
+                  (numeric_lit)))
+              (expression
+                (literal_value
+                  (numeric_lit))))))))))

@@ -165,3 +165,169 @@ locals {
                         (identifier)))
                     (get_attr
                       name: (identifier))))))))))))
+
+================================================================================
+template for directive
+================================================================================
+
+locals {
+  x = "%{for item in var.list}${item},%{endfor}"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template
+              (template_directive
+                (template_for
+                  (identifier)
+                  (expression
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (get_attr
+                      (identifier)))
+                  (template_interpolation
+                    (expression
+                      (variable_expr
+                        (identifier)))))))))))))
+
+================================================================================
+strip marker in interpolation
+================================================================================
+
+locals {
+  x = "${~ var.name ~}"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template
+              (template_interpolation
+                (strip_marker)
+                (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    (identifier)))
+                (strip_marker)))))))))
+
+================================================================================
+strip marker in directive
+================================================================================
+
+locals {
+  x = "%{~ if var.enabled ~}yes%{~ endif ~}"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template
+              (template_directive
+                (template_if
+                  (strip_marker)
+                  (expression
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (get_attr
+                      (identifier)))
+                  (strip_marker)
+                  (strip_marker)
+                  (strip_marker))))))))))
+
+================================================================================
+heredoc with template for
+================================================================================
+
+locals {
+  x = <<EOF
+%{for item in var.list}${item}
+%{endfor}
+EOF
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (heredoc_template
+              (heredoc_identifier)
+              (template_directive
+                (template_for
+                  (identifier)
+                  (expression
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (get_attr
+                      (identifier)))
+                  (template_interpolation
+                    (expression
+                      (variable_expr
+                        (identifier))))))
+              (heredoc_identifier))))))))
+
+================================================================================
+heredoc multiple interpolations
+================================================================================
+
+locals {
+  x = <<EOF
+host: ${var.host}
+port: ${var.port}
+EOF
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (heredoc_template
+              (heredoc_identifier)
+              (template_interpolation
+                (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    (identifier))))
+              (template_interpolation
+                (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    (identifier))))
+              (heredoc_identifier))))))))

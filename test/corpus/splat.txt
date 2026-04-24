@@ -51,3 +51,101 @@ locals {
             (full_splat
               (get_attr
                 name: (identifier)))))))))
+
+================================================================================
+attribute splat chain with index
+================================================================================
+
+locals {
+  x = aws_instance.web.*.network_interface[0].public_ip
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (expression
+              (variable_expr
+                (identifier)))
+            (get_attr
+              (identifier)))
+          (splat
+            (attr_splat
+              (get_attr
+                (identifier))
+              (index
+                (expression
+                  (literal_value
+                    (numeric_lit))))
+              (get_attr
+                (identifier)))))))))
+
+================================================================================
+full splat chain with index
+================================================================================
+
+locals {
+  x = aws_instance.web[*].network_interface[0].public_ip
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (expression
+              (variable_expr
+                (identifier)))
+            (get_attr
+              (identifier)))
+          (splat
+            (full_splat
+              (get_attr
+                (identifier))
+              (index
+                (expression
+                  (literal_value
+                    (numeric_lit))))
+              (get_attr
+                (identifier)))))))))
+
+================================================================================
+full splat on function result
+================================================================================
+
+locals {
+  x = tolist(var.items)[*].id
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (expression
+            (function_call
+              (function_name
+                (identifier))
+              (function_arguments
+                (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    (identifier))))))
+          (splat
+            (full_splat
+              (get_attr
+                (identifier)))))))))

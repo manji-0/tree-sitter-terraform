@@ -71,3 +71,93 @@ resource "aws_instance" "web" {
           (literal_value
             (numeric_lit)))
         (comment)))))
+
+================================================================================
+comment between attributes
+================================================================================
+
+resource "aws_instance" "web" {
+  ami = "ami-12345"
+  # instance size
+  instance_type = "t3.micro"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template))))
+      (comment)
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template)))))))
+
+================================================================================
+block comment inside object
+================================================================================
+
+locals {
+  tags = {
+    Name = "web"
+    /* environment tag */
+    Env = "prod"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (collection_value
+            (object
+              (object_elem
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (template_expr
+                    (quoted_template))))
+              (comment)
+              (object_elem
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+comment before closing brace
+================================================================================
+
+resource "aws_instance" "web" {
+  ami = "ami-12345"
+  # end of block
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (resource_block
+    (string_lit)
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template))))
+      (comment))))

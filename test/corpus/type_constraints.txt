@@ -162,3 +162,139 @@ variable "anything" {
         value: (expression
           (variable_expr
             (identifier)))))))
+
+================================================================================
+object type with optional attributes
+================================================================================
+
+variable "config" {
+  type = object({
+    name = string
+    tags = optional(map(string), {})
+  })
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (variable_block
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier))
+            (function_arguments
+              (expression
+                (collection_value
+                  (object
+                    (object_elem
+                      (expression
+                        (variable_expr
+                          (identifier)))
+                      (expression
+                        (variable_expr
+                          (identifier))))
+                    (object_elem
+                      (expression
+                        (variable_expr
+                          (identifier)))
+                      (expression
+                        (function_call
+                          (function_name
+                            (identifier))
+                          (function_arguments
+                            (expression
+                              (function_call
+                                (function_name
+                                  (identifier))
+                                (function_arguments
+                                  (expression
+                                    (variable_expr
+                                      (identifier))))))
+                            (expression
+                              (collection_value
+                                (object)))))))))))))))))
+
+================================================================================
+tuple type constraint
+================================================================================
+
+variable "pair" {
+  type = tuple([string, number, bool])
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (variable_block
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier))
+            (function_arguments
+              (expression
+                (collection_value
+                  (tuple
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (variable_expr
+                        (identifier)))))))))))))
+
+================================================================================
+nested map of objects
+================================================================================
+
+variable "resources" {
+  type = map(object({
+    id   = string
+    size = number
+  }))
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (variable_block
+    (string_lit)
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (function_call
+            (function_name
+              (identifier))
+            (function_arguments
+              (expression
+                (function_call
+                  (function_name
+                    (identifier))
+                  (function_arguments
+                    (expression
+                      (collection_value
+                        (object
+                          (object_elem
+                            (expression
+                              (variable_expr
+                                (identifier)))
+                            (expression
+                              (variable_expr
+                                (identifier))))
+                          (object_elem
+                            (expression
+                              (variable_expr
+                                (identifier)))
+                            (expression
+                              (variable_expr
+                                (identifier)))))))))))))))))

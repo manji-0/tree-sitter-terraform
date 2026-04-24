@@ -127,3 +127,114 @@ locals {
                     right: (expression
                       (literal_value
                         (null_lit)))))))))))))
+
+================================================================================
+nested for tuple
+================================================================================
+
+locals {
+  x = [for row in var.matrix : [for item in row : item]]
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (for_expr
+            (for_tuple_expr
+              (identifier)
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  (identifier)))
+              (expression
+                (for_expr
+                  (for_tuple_expr
+                    (identifier)
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (variable_expr
+                        (identifier)))))))))))))
+
+================================================================================
+for object with grouping ellipsis
+================================================================================
+
+locals {
+  x = {for k, v in var.map : k => v...}
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (for_expr
+            (for_object_expr
+              (identifier)
+              (identifier)
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  (identifier)))
+              (expression
+                (variable_expr
+                  (identifier)))
+              (expression
+                (variable_expr
+                  (identifier))))))))))
+
+================================================================================
+for object with condition
+================================================================================
+
+locals {
+  x = {for k, v in var.map : k => v if v != null}
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (for_expr
+            (for_object_expr
+              (identifier)
+              (identifier)
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  (identifier)))
+              (expression
+                (variable_expr
+                  (identifier)))
+              (expression
+                (variable_expr
+                  (identifier)))
+              (expression
+                (operation
+                  (binary_operation
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (expression
+                      (literal_value
+                        (null_lit)))))))))))))

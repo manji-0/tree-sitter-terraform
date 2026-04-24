@@ -54,3 +54,72 @@ locals {
             false_val: (expression
               (template_expr
                 (quoted_template)))))))))
+
+================================================================================
+nested ternary
+================================================================================
+
+locals {
+  x = a ? b : c ? d : e
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (conditional
+            (expression
+              (variable_expr
+                (identifier)))
+            (expression
+              (variable_expr
+                (identifier)))
+            (expression
+              (conditional
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (expression
+                  (variable_expr
+                    (identifier)))))))))))
+
+================================================================================
+ternary inside interpolation
+================================================================================
+
+locals {
+  x = "result: ${var.enabled ? "yes" : "no"}"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (locals_block
+    (block_body
+      (attribute
+        (identifier)
+        (expression
+          (template_expr
+            (quoted_template
+              (template_interpolation
+                (expression
+                  (conditional
+                    (expression
+                      (expression
+                        (variable_expr
+                          (identifier)))
+                      (get_attr
+                        (identifier)))
+                    (expression
+                      (template_expr
+                        (quoted_template)))
+                    (expression
+                      (template_expr
+                        (quoted_template)))))))))))))
