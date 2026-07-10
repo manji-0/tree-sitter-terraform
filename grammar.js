@@ -53,6 +53,7 @@ module.exports = grammar({
     config_file: ($) =>
       repeat(
         choice(
+          // .tf
           $.resource_block,
           $.data_block,
           $.variable_block,
@@ -66,6 +67,27 @@ module.exports = grammar({
           $.check_block,
           $.removed_block,
           $.ephemeral_block,
+          $.action_block,
+          // .tftest.hcl
+          $.run_block,
+          $.mock_provider_block,
+          $.variables_block,
+          $.override_resource_block,
+          $.override_data_block,
+          $.override_module_block,
+          // .tfcomponent.hcl (Stacks)
+          $.component_block,
+          $.required_providers_block,
+          // .tfdeploy.hcl (Stacks)
+          $.identity_token_block,
+          $.store_block,
+          $.deployment_block,
+          $.deployment_group_block,
+          $.orchestrate_block,
+          $.publish_output_block,
+          $.upstream_input_block,
+          // .tfquery.hcl
+          $.list_block,
         ),
       ),
 
@@ -133,6 +155,125 @@ module.exports = grammar({
     ephemeral_block: ($) =>
       seq(
         "ephemeral",
+        field("type", $.string_lit),
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    // .tf — Terraform 1.14
+    action_block: ($) =>
+      seq(
+        "action",
+        field("type", $.string_lit),
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    // =========================================================================
+    // .tftest.hcl — test framework blocks
+    // =========================================================================
+
+    run_block: ($) =>
+      seq(
+        "run",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    mock_provider_block: ($) =>
+      seq(
+        "mock_provider",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    variables_block: ($) => seq("variables", field("body", $.block_body)),
+
+    override_resource_block: ($) =>
+      seq("override_resource", field("body", $.block_body)),
+
+    override_data_block: ($) =>
+      seq("override_data", field("body", $.block_body)),
+
+    override_module_block: ($) =>
+      seq("override_module", field("body", $.block_body)),
+
+    // =========================================================================
+    // .tfcomponent.hcl — Stacks component blocks
+    // =========================================================================
+
+    component_block: ($) =>
+      seq(
+        "component",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    required_providers_block: ($) =>
+      seq("required_providers", field("body", $.block_body)),
+
+    // =========================================================================
+    // .tfdeploy.hcl — Stacks deployment blocks
+    // =========================================================================
+
+    identity_token_block: ($) =>
+      seq(
+        "identity_token",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    store_block: ($) =>
+      seq(
+        "store",
+        field("type", $.string_lit),
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    deployment_block: ($) =>
+      seq(
+        "deployment",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    deployment_group_block: ($) =>
+      seq(
+        "deployment_group",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    orchestrate_block: ($) =>
+      seq(
+        "orchestrate",
+        field("type", $.string_lit),
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    publish_output_block: ($) =>
+      seq(
+        "publish_output",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    upstream_input_block: ($) =>
+      seq(
+        "upstream_input",
+        field("name", $.string_lit),
+        field("body", $.block_body),
+      ),
+
+    // =========================================================================
+    // .tfquery.hcl — query blocks
+    // =========================================================================
+
+    list_block: ($) =>
+      seq(
+        "list",
         field("type", $.string_lit),
         field("name", $.string_lit),
         field("body", $.block_body),

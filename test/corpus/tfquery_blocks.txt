@@ -1,0 +1,60 @@
+================================================================================
+list block
+================================================================================
+
+list "aws_instance" "unmanaged" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (list_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+list block with body
+================================================================================
+
+list "aws_instance" "unmanaged" {
+  provider = aws
+  config {
+    filter {
+      name   = "tag:ManagedBy"
+      values = ["unmanaged"]
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (list_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (variable_expr
+            (identifier))))
+      (block
+        type: (identifier)
+        body: (block_body
+          (block
+            type: (identifier)
+            body: (block_body
+              (attribute
+                name: (identifier)
+                value: (expression
+                  (template_expr
+                    (quoted_template))))
+              (attribute
+                name: (identifier)
+                value: (expression
+                  (collection_value
+                    (tuple
+                      (expression
+                        (template_expr
+                          (quoted_template))))))))))))))

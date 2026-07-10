@@ -1,0 +1,295 @@
+================================================================================
+component block
+================================================================================
+
+component "networking" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (component_block
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+component block with body
+================================================================================
+
+component "networking" {
+  source  = "./modules/vpc"
+  inputs  = {
+    cidr = var.vpc_cidr
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (component_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (template_expr
+            (quoted_template))))
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (expression
+                    (variable_expr
+                      (identifier)))
+                  (get_attr
+                    name: (identifier)))))))))))
+
+================================================================================
+required_providers block
+================================================================================
+
+required_providers {
+  aws = {
+    source  = "hashicorp/aws"
+    version = "~> 5.0"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (required_providers_block
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template))))
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+identity_token block
+================================================================================
+
+identity_token "aws" {
+  audience = ["aws.workload.identity"]
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (identity_token_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (tuple
+              (expression
+                (template_expr
+                  (quoted_template))))))))))
+
+================================================================================
+store block
+================================================================================
+
+store "varset" "creds" {
+  id       = "varset-xxxxx"
+  category = "terraform"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (store_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (template_expr
+            (quoted_template))))
+      (attribute
+        name: (identifier)
+        value: (expression
+          (template_expr
+            (quoted_template)))))))
+
+================================================================================
+deployment block
+================================================================================
+
+deployment "production" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (deployment_block
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+deployment block with inputs
+================================================================================
+
+deployment "production" {
+  inputs = {
+    aws_region     = "us-west-1"
+    instance_count = 2
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (deployment_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template))))
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (literal_value
+                    (numeric_lit)))))))))))
+
+================================================================================
+deployment_group block
+================================================================================
+
+deployment_group "us_regions" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (deployment_group_block
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+orchestrate block
+================================================================================
+
+orchestrate "auto_approve" "safe_plans" {
+  check {
+    condition = context.plan.changes.remove == 0
+    reason    = "Plan has removals"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (orchestrate_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body
+      (block
+        type: (identifier)
+        body: (block_body
+          (attribute
+            name: (identifier)
+            value: (expression
+              (operation
+                (binary_operation
+                  left: (expression
+                    (expression
+                      (expression
+                        (expression
+                          (variable_expr
+                            (identifier)))
+                        (get_attr
+                          name: (identifier)))
+                      (get_attr
+                        name: (identifier)))
+                    (get_attr
+                      name: (identifier)))
+                  right: (expression
+                    (literal_value
+                      (numeric_lit)))))))
+          (attribute
+            name: (identifier)
+            value: (expression
+              (template_expr
+                (quoted_template)))))))))
+
+================================================================================
+publish_output block
+================================================================================
+
+publish_output "vpc_id" {
+  value = component.networking.vpc_id
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (publish_output_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (expression
+            (expression
+              (variable_expr
+                (identifier)))
+            (get_attr
+              name: (identifier)))
+          (get_attr
+            name: (identifier)))))))
+
+================================================================================
+upstream_input block
+================================================================================
+
+upstream_input "networking" {
+  stack_id = "stk-xxxxx"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (upstream_input_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (template_expr
+            (quoted_template)))))))

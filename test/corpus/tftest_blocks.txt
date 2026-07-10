@@ -1,0 +1,274 @@
+================================================================================
+run block
+================================================================================
+
+run "test_create" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (run_block
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+run block with body
+================================================================================
+
+run "test_create" {
+  command = plan
+
+  assert {
+    condition     = output.name == "expected"
+    error_message = "unexpected name"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (run_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (variable_expr
+            (identifier))))
+      (block
+        type: (identifier)
+        body: (block_body
+          (attribute
+            name: (identifier)
+            value: (expression
+              (operation
+                (binary_operation
+                  left: (expression
+                    (expression
+                      (variable_expr
+                        (identifier)))
+                    (get_attr
+                      name: (identifier)))
+                  right: (expression
+                    (template_expr
+                      (quoted_template)))))))
+          (attribute
+            name: (identifier)
+            value: (expression
+              (template_expr
+                (quoted_template)))))))))
+
+================================================================================
+run block with variables
+================================================================================
+
+run "test_with_vars" {
+  command = apply
+
+  variables {
+    region = "us-west-2"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (run_block
+    name: (string_lit)
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (variable_expr
+            (identifier))))
+      (block
+        type: (identifier)
+        body: (block_body
+          (attribute
+            name: (identifier)
+            value: (expression
+              (template_expr
+                (quoted_template)))))))))
+
+================================================================================
+mock_provider block
+================================================================================
+
+mock_provider "aws" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (mock_provider_block
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+mock_provider block with mock_data
+================================================================================
+
+mock_provider "aws" {
+  mock_data "aws_ami" {
+    defaults = {
+      id = "ami-12345"
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (mock_provider_block
+    name: (string_lit)
+    body: (block_body
+      (block
+        type: (identifier)
+        label: (string_lit)
+        body: (block_body
+          (attribute
+            name: (identifier)
+            value: (expression
+              (collection_value
+                (object
+                  (object_elem
+                    key: (expression
+                      (variable_expr
+                        (identifier)))
+                    value: (expression
+                      (template_expr
+                        (quoted_template)))))))))))))
+
+================================================================================
+variables block
+================================================================================
+
+variables {
+  region = "us-west-2"
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (variables_block
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (template_expr
+            (quoted_template)))))))
+
+================================================================================
+override_resource block
+================================================================================
+
+override_resource {
+  target = aws_instance.example
+  values = {
+    ami = "ami-override"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (override_resource_block
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (expression
+            (variable_expr
+              (identifier)))
+          (get_attr
+            name: (identifier))))
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+override_data block
+================================================================================
+
+override_data {
+  target = data.aws_ami.example
+  values = {
+    id = "ami-override"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (override_data_block
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (expression
+            (expression
+              (variable_expr
+                (identifier)))
+            (get_attr
+              name: (identifier)))
+          (get_attr
+            name: (identifier))))
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template)))))))))))
+
+================================================================================
+override_module block
+================================================================================
+
+override_module {
+  target = module.vpc
+  outputs = {
+    vpc_id = "vpc-override"
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (override_module_block
+    body: (block_body
+      (attribute
+        name: (identifier)
+        value: (expression
+          (expression
+            (variable_expr
+              (identifier)))
+          (get_attr
+            name: (identifier))))
+      (attribute
+        name: (identifier)
+        value: (expression
+          (collection_value
+            (object
+              (object_elem
+                key: (expression
+                  (variable_expr
+                    (identifier)))
+                value: (expression
+                  (template_expr
+                    (quoted_template)))))))))))

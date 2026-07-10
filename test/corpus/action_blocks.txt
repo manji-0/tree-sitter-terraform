@@ -1,0 +1,64 @@
+================================================================================
+action block
+================================================================================
+
+action "aws_lambda_invoke" "warmup" {
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (action_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body)))
+
+================================================================================
+action block with body
+================================================================================
+
+action "aws_lambda_invoke" "warmup" {
+  config {
+    function_name = aws_lambda_function.api.function_name
+    payload       = jsonencode({ type = "warmup" })
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(config_file
+  (action_block
+    type: (string_lit)
+    name: (string_lit)
+    body: (block_body
+      (block
+        type: (identifier)
+        body: (block_body
+          (attribute
+            name: (identifier)
+            value: (expression
+              (expression
+                (expression
+                  (variable_expr
+                    (identifier)))
+                (get_attr
+                  name: (identifier)))
+              (get_attr
+                name: (identifier))))
+          (attribute
+            name: (identifier)
+            value: (expression
+              (function_call
+                name: (function_name
+                  (identifier))
+                (function_arguments
+                  (expression
+                    (collection_value
+                      (object
+                        (object_elem
+                          key: (expression
+                            (variable_expr
+                              (identifier)))
+                          value: (expression
+                            (template_expr
+                              (quoted_template))))))))))))))))

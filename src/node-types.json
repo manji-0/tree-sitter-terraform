@@ -1,5 +1,41 @@
 [
   {
+    "type": "action_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "attr_splat",
     "named": true,
     "fields": {},
@@ -233,6 +269,32 @@
     }
   },
   {
+    "type": "component_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "conditional",
     "named": true,
     "fields": {
@@ -278,7 +340,15 @@
       "required": false,
       "types": [
         {
+          "type": "action_block",
+          "named": true
+        },
+        {
           "type": "check_block",
+          "named": true
+        },
+        {
+          "type": "component_block",
           "named": true
         },
         {
@@ -286,7 +356,19 @@
           "named": true
         },
         {
+          "type": "deployment_block",
+          "named": true
+        },
+        {
+          "type": "deployment_group_block",
+          "named": true
+        },
+        {
           "type": "ephemeral_block",
+          "named": true
+        },
+        {
+          "type": "identity_token_block",
           "named": true
         },
         {
@@ -294,7 +376,15 @@
           "named": true
         },
         {
+          "type": "list_block",
+          "named": true
+        },
+        {
           "type": "locals_block",
+          "named": true
+        },
+        {
+          "type": "mock_provider_block",
           "named": true
         },
         {
@@ -306,7 +396,23 @@
           "named": true
         },
         {
+          "type": "orchestrate_block",
+          "named": true
+        },
+        {
           "type": "output_block",
+          "named": true
+        },
+        {
+          "type": "override_data_block",
+          "named": true
+        },
+        {
+          "type": "override_module_block",
+          "named": true
+        },
+        {
+          "type": "override_resource_block",
           "named": true
         },
         {
@@ -314,7 +420,15 @@
           "named": true
         },
         {
+          "type": "publish_output_block",
+          "named": true
+        },
+        {
           "type": "removed_block",
+          "named": true
+        },
+        {
+          "type": "required_providers_block",
           "named": true
         },
         {
@@ -322,11 +436,27 @@
           "named": true
         },
         {
+          "type": "run_block",
+          "named": true
+        },
+        {
+          "type": "store_block",
+          "named": true
+        },
+        {
           "type": "terraform_block",
           "named": true
         },
         {
+          "type": "upstream_input_block",
+          "named": true
+        },
+        {
           "type": "variable_block",
+          "named": true
+        },
+        {
+          "type": "variables_block",
           "named": true
         }
       ]
@@ -357,6 +487,58 @@
         ]
       },
       "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "deployment_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "deployment_group_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -709,6 +891,32 @@
     }
   },
   {
+    "type": "identity_token_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "import_block",
     "named": true,
     "fields": {
@@ -738,6 +946,42 @@
           },
           {
             "type": "numeric_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "list_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
             "named": true
           }
         ]
@@ -781,6 +1025,32 @@
         "types": [
           {
             "type": "block_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mock_provider_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
             "named": true
           }
         ]
@@ -890,6 +1160,42 @@
     }
   },
   {
+    "type": "orchestrate_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "output_block",
     "named": true,
     "fields": {
@@ -916,6 +1222,54 @@
     }
   },
   {
+    "type": "override_data_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "override_module_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "override_resource_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "paren_expr",
     "named": true,
     "fields": {},
@@ -932,6 +1286,32 @@
   },
   {
     "type": "provider_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "publish_output_block",
     "named": true,
     "fields": {
       "body": {
@@ -992,6 +1372,22 @@
     }
   },
   {
+    "type": "required_providers_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "resource_block",
     "named": true,
     "fields": {
@@ -1028,6 +1424,32 @@
     }
   },
   {
+    "type": "run_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "splat",
     "named": true,
     "fields": {},
@@ -1044,6 +1466,42 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "store_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1262,6 +1720,32 @@
     }
   },
   {
+    "type": "upstream_input_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_lit",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "variable_block",
     "named": true,
     "fields": {
@@ -1300,6 +1784,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "variables_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1403,6 +1903,10 @@
     "named": false
   },
   {
+    "type": "action",
+    "named": false
+  },
+  {
     "type": "bool_lit",
     "named": true
   },
@@ -1416,7 +1920,19 @@
     "extra": true
   },
   {
+    "type": "component",
+    "named": false
+  },
+  {
     "type": "data",
+    "named": false
+  },
+  {
+    "type": "deployment",
+    "named": false
+  },
+  {
+    "type": "deployment_group",
     "named": false
   },
   {
@@ -1448,6 +1964,10 @@
     "named": true
   },
   {
+    "type": "identity_token",
+    "named": false
+  },
+  {
     "type": "if",
     "named": false
   },
@@ -1460,7 +1980,15 @@
     "named": false
   },
   {
+    "type": "list",
+    "named": false
+  },
+  {
     "type": "locals",
+    "named": false
+  },
+  {
+    "type": "mock_provider",
     "named": false
   },
   {
@@ -1480,7 +2008,23 @@
     "named": true
   },
   {
+    "type": "orchestrate",
+    "named": false
+  },
+  {
     "type": "output",
+    "named": false
+  },
+  {
+    "type": "override_data",
+    "named": false
+  },
+  {
+    "type": "override_module",
+    "named": false
+  },
+  {
+    "type": "override_resource",
     "named": false
   },
   {
@@ -1488,11 +2032,27 @@
     "named": false
   },
   {
+    "type": "publish_output",
+    "named": false
+  },
+  {
     "type": "removed",
     "named": false
   },
   {
+    "type": "required_providers",
+    "named": false
+  },
+  {
     "type": "resource",
+    "named": false
+  },
+  {
+    "type": "run",
+    "named": false
+  },
+  {
+    "type": "store",
     "named": false
   },
   {
@@ -1504,7 +2064,15 @@
     "named": false
   },
   {
+    "type": "upstream_input",
+    "named": false
+  },
+  {
     "type": "variable",
+    "named": false
+  },
+  {
+    "type": "variables",
     "named": false
   },
   {
